@@ -26,3 +26,6 @@ lab07/checkpoints/
 
 # Lab 8 exported ONNX models
 lab08/checkpoints/
+
+# Project: training state for resuming (the final model in project/models/ is committed)
+project/checkpoints/

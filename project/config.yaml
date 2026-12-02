@@ -1,0 +1,52 @@
+# Individual project: on-device keyword spotting (see lab06/proposal.md).
+# Every step reads its settings from here (Lab 4 practice). Paths are relative to the repository root.
+seed: 42
+threads: 4
+
+dataset:
+  name: speech_commands
+  version: v0.02
+  url: http://download.tensorflow.org/data/speech_commands_v0.02.tar.gz
+  archive: data/speech_commands_v0.02.tar.gz      # git-ignored, ~2.3 GB, read as a stream (never extracted)
+  out_dir: data/speech_commands_features          # git-ignored, log-mel features per split
+  expected_wav_files: 105829
+  sample_rate: 16000
+  keywords: ["yes", "no", "up", "down", "left", "right", "on", "off", "stop", "go"]  # quoted: YAML reads bare yes/no/on/off as booleans
+  # Each split gets silence and unknown samples equal to these shares of its keyword count (the TF reference
+  # recipe, Warden 2018): the 25 other words are subsampled, not used in full, so "unknown" cannot dominate.
+  silence_share: 0.10
+  unknown_share: 0.10
+  # Background-noise recordings are cut by time, not shared across splits: the first 80% of every file feeds train
+  # silence clips, the next 10% validation, the last 10% test, so no noise segment appears in two splits.
+  noise_split: [0.8, 0.1, 0.1]
+
+features:                     # 40 log-mel bands, 30 ms window, 10 ms hop -> 40 x 98 per 1 s clip
+  n_mels: 40
+  win_length: 480             # 30 ms at 16 kHz
+  hop_length: 160             # 10 ms
+  n_fft: 480
+  f_min: 20
+  f_max: 7600
+  log_offset: 1.0e-6
+
+model:
+  name: DSCNN
+  channels: 64
+  blocks: 4
+
+training:
+  epochs: 20                  # ~2.5 min per epoch on this CPU; validation accuracy plateaus around 95 %
+  batch_size: 128
+  lr: 0.001                   # Adam, cosine decay to 0 over the run
+  weight_decay: 0.0001
+  time_shift_frames: 10       # augmentation: random roll of +-10 frames (+-100 ms), zero-filled
+
+output:
+  model: project/models/baseline_fp32.pt
+  metrics: project/metrics.json
+  results: project/results
+
+mlflow:
+  tracking_uri: project/mlruns  # git-ignored
+  experiment: project-kws-baseline
+  run_name: dscnn-fp32-baseline

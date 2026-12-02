@@ -1,0 +1,8 @@
+bits,granularity,test_acc,drop_pp
+32,fp32,0.9246,0
+8,per-tensor,0.9238,0.08
+8,per-channel,0.925,-0.04
+4,per-tensor,0.9152,0.94
+4,per-channel,0.9188,0.58
+2,per-tensor,0.1012,82.34
+2,per-channel,0.2075,71.71

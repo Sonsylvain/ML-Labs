@@ -1,0 +1,3 @@
+model,backend,test_acc,size_kb,size_zlib_kb,agreement_with_fp32,latency_b1_p50_ms,latency_b1_p95_ms,latency_b256_p50_ms,latency_b256_p95_ms,throughput_b256,logit_max_abs_diff,size_ratio,speedup_b1,speedup_b256,engine,machine,cpu,torch,threads
+fp32 baseline,-,0.9246,3899.24,3623.67,1,1.28395,1.67698,157.896,228.915,1621.32,0,1,1,1,fbgemm,AMD64,"Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",2.3.1+cpu,4
+dynamic int8 (Linear layers),fbgemm,0.925,1250.48,959.111,0.9983,3.2961,19.6481,184.931,263.257,1384.3,0.367275,3.1182,0.389536,0.853809,fbgemm,AMD64,"Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",2.3.1+cpu,4

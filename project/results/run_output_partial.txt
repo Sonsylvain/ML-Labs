@@ -1,0 +1,80 @@
+
+########## data.py ##########
+archive sha256 af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58 (18s)
+scanned 10,000 clips, 17s
+scanned 20,000 clips, 34s
+scanned 30,000 clips, 50s
+scanned 40,000 clips, 61s
+scanned 50,000 clips, 72s
+scanned 60,000 clips, 84s
+scanned 70,000 clips, 95s
+scanned 80,000 clips, 107s
+scanned 90,000 clips, 118s
+scanned 100,000 clips, 129s
+105,829 clips, 6 noise files, scan 137s, issues {'shorter_than_1s_padded': 10435}
+train: 36,923 samples (30,769 keyword, 3,077 unknown of 54,074, 3,077 silence)
+val: 4,443 samples (3,703 keyword, 370 unknown of 6,278, 370 silence)
+test: 4,888 samples (4,074 keyword, 407 unknown of 6,931, 407 silence)
+archive_sha256                          af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4...
+wav_files_read                                                                     105829
+expected_wav_files                                                                 105829
+clips_kept                                                                         105829
+lists_disjoint                                                                       True
+list_entries_missing_from_archive                                                       0
+speakers_shared_train_val                                                               0
+speakers_shared_train_test                                                              0
+speakers_shared_val_test                                                                0
+duplicate_audio_groups                                                               1540
+duplicate_audio_groups_across_splits                                                    0
+words                                                                                  35
+keywords_missing                                                                       []
+wav_count_matches                                                                    True
+train_features_sha256                   94f76bba6d3969ea2a7be618d3e4ff898f714047bbbe70...
+train_has_nan_or_inf                                                                False
+val_features_sha256                     5b7498131654b83ed48a4695715bd963fb320c94b6aa09...
+val_has_nan_or_inf                                                                  False
+test_features_sha256                    68ed0b4c6bab6faf6c2052bc86e65749eee3d03e635629...
+test_has_nan_or_inf                                                                 False
+scan_seconds                                                                        136.5
+
+########## train.py ##########
+train 36,923  val 4,443  test 4,888
+DSCNN 21,196 parameters, 5.24 M MACs per clip
+2026/12/02 13:29:05 INFO mlflow.tracking.fluent: Experiment with name 'project-kws-baseline' does not exist. Creating a new experiment.
+epoch 1/30  train_loss 1.7112  train_acc 0.4842  val_loss 1.0263  val_acc 0.7497  131.6s
+epoch 2/30  train_loss 0.6770  train_acc 0.8241  val_loss 0.5203  val_acc 0.8740  127.4s
+epoch 3/30  train_loss 0.4032  train_acc 0.8884  val_loss 0.3552  val_acc 0.8924  128.4s
+epoch 4/30  train_loss 0.3066  train_acc 0.9118  val_loss 0.3072  val_acc 0.9158  128.4s
+epoch 5/30  train_loss 0.2554  train_acc 0.9261  val_loss 0.2947  val_acc 0.9154  127.3s
+epoch 6/30  train_loss 0.2237  train_acc 0.9328  val_loss 0.2359  val_acc 0.9271  126.7s
+epoch 7/30  train_loss 0.2023  train_acc 0.9398  val_loss 0.2374  val_acc 0.9275  126.7s
+epoch 8/30  train_loss 0.1855  train_acc 0.9433  val_loss 0.2147  val_acc 0.9345  125.5s
+epoch 9/30  train_loss 0.1740  train_acc 0.9475  val_loss 0.2009  val_acc 0.9374  126.8s
+epoch 10/30  train_loss 0.1605  train_acc 0.9511  val_loss 0.2174  val_acc 0.9347  152.2s
+epoch 11/30  train_loss 0.1514  train_acc 0.9542  val_loss 0.2010  val_acc 0.9372  237.5s
+epoch 12/30  train_loss 0.1450  train_acc 0.9545  val_loss 0.1804  val_acc 0.9455  240.4s
+epoch 13/30  train_loss 0.1364  train_acc 0.9578  val_loss 0.1879  val_acc 0.9417  188.8s
+epoch 14/30  train_loss 0.1315  train_acc 0.9603  val_loss 0.1915  val_acc 0.9413  173.5s
+epoch 15/30  train_loss 0.1239  train_acc 0.9612  val_loss 0.1836  val_acc 0.9431  171.9s
+epoch 16/30  train_loss 0.1192  train_acc 0.9636  val_loss 0.1694  val_acc 0.9464  159.3s
+epoch 17/30  train_loss 0.1134  train_acc 0.9657  val_loss 0.1655  val_acc 0.9485  180.0s
+
+########## attempt 2 (20 epochs, stopped by memory guard) ##########
+
+########## train.py ##########
+train 36,923  val 4,443  test 4,888
+DSCNN 21,196 parameters, 5.24 M MACs per clip
+epoch 1/20  train_loss 1.7090  train_acc 0.4863  val_loss 1.0359  val_acc 0.7376  169.9s
+epoch 2/20  train_loss 0.6782  train_acc 0.8252  val_loss 0.5187  val_acc 0.8641  157.3s
+epoch 3/20  train_loss 0.4068  train_acc 0.8879  val_loss 0.3912  val_acc 0.8879  151.9s
+epoch 4/20  train_loss 0.3113  train_acc 0.9118  val_loss 0.3146  val_acc 0.9091  156.4s
+epoch 5/20  train_loss 0.2593  train_acc 0.9250  val_loss 0.2696  val_acc 0.9242  152.1s
+epoch 6/20  train_loss 0.2271  train_acc 0.9328  val_loss 0.2952  val_acc 0.9118  157.2s
+epoch 7/20  train_loss 0.2063  train_acc 0.9386  val_loss 0.2212  val_acc 0.9341  152.2s
+epoch 8/20  train_loss 0.1878  train_acc 0.9437  val_loss 0.2187  val_acc 0.9320  156.5s
+epoch 9/20  train_loss 0.1776  train_acc 0.9455  val_loss 0.2077  val_acc 0.9345  154.3s
+epoch 10/20  train_loss 0.1639  train_acc 0.9507  val_loss 0.2119  val_acc 0.9341  134.9s
+epoch 11/20  train_loss 0.1561  train_acc 0.9530  val_loss 0.1990  val_acc 0.9399  134.5s
+epoch 12/20  train_loss 0.1479  train_acc 0.9551  val_loss 0.2005  val_acc 0.9406  149.8s
+epoch 13/20  train_loss 0.1395  train_acc 0.9578  val_loss 0.1966  val_acc 0.9404  152.1s
+epoch 14/20  train_loss 0.1358  train_acc 0.9580  val_loss 0.1924  val_acc 0.9404  144.2s

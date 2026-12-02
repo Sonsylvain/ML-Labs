@@ -1,0 +1,17 @@
+model,runtime,family,technique,params,nonzero_params,test_acc,size_kb,size_zlib_kb,agreement_with_fp32,latency_b1_p50_ms,latency_b1_p95_ms,latency_b256_p50_ms,latency_b256_p95_ms,throughput_b256,latency_b1_p50_ms_1thread,acc_drop_pp,size_ratio,speedup_b1,speedup_b256
+baseline,PyTorch,fp32,-,997434,997434,0.9246,3899.24,3623.67,1,1.26345,3.10613,103.914,115.486,2463.58,,0,1,1,1
+"pruned, global unstructured 95%",PyTorch,fp32,pruning,997434,50231,0.9231,3899.24,455.081,0.9534,1.30605,2.05013,101.145,127.619,2531.03,,0.150001,1,0.967383,1.02738
+"pruned, structured 50% filters (16-32-64)",PyTorch,fp32,pruning,476474,476474,0.9243,1864.24,1735.56,0.955,0.6648,0.84569,45.2093,64.0865,5662.55,,0.029999,2.0916,1.9005,2.29851
+distilled student,PyTorch,fp32,distillation,105866,105866,0.9083,416.125,386.346,0.9408,0.4983,0.623165,38.0222,39.3616,6732.91,,1.63,9.37036,2.53552,2.73298
+baseline + dynamic int8,PyTorch,int8,quantization,997434,997434,0.925,1250.48,959.111,0.9983,1.5293,2.07982,106.72,112.543,2398.8,,-0.0400007,3.1182,0.826162,0.973704
+baseline + static int8,PyTorch,int8,quantization,997434,997434,0.9261,990.609,876.039,0.9923,1.2663,1.69206,43.8151,48.3316,5842.73,,-0.150001,3.93621,0.997749,2.37164
+"pruned, global unstructured 95% + static int8",PyTorch,int8,pruning + quantization,997434,50231,0.9226,990.609,107.351,0.9519,1.48815,1.81416,37.9114,45.5008,6752.59,,0.200003,3.93621,0.849007,2.74097
+"pruned, structured 50% filters (16-32-64) + static int8",PyTorch,int8,pruning + quantization,476474,476474,0.9248,479.797,429.657,0.956,1.4071,1.60469,26.1151,28.8699,9802.78,,-0.0199974,8.12686,0.897911,3.97908
+distilled + dynamic int8,PyTorch,int8,distillation + quantization,105866,105866,0.9074,121.736,92.3076,0.9408,0.9446,1.96542,39.6326,42.2184,6459.34,,1.72,32.0302,1.33755,2.62193
+distilled + static int8,PyTorch,int8,distillation + quantization,105866,105866,0.9088,113.627,97.1367,0.9405,0.96665,1.48768,21.9595,25.1502,11657.8,,1.58,34.3162,1.30704,4.73207
+"baseline, ONNX fp32",ONNX Runtime,fp32,export,997434,997434,0.9246,3897.94,,,0.2481,1.41746,37.6766,41.2176,6794.67,0.5608,5.14984e-07,1.00033,5.0925,2.75805
+"baseline, ONNX int8 (ORT static, QDQ)",ONNX Runtime,int8,ORT quantization,997434,997434,0.9132,988.037,,,0.19605,0.344755,25.2854,33.522,10124.4,0.44835,1.14,3.94645,6.44453,4.10964
+"baseline, ONNX int8 (ORT static, QDQ, reduce_range)",ONNX Runtime,int8,ORT quantization,997434,997434,0.9243,988.037,,,0.26765,0.320365,31.3536,41.4129,8164.93,0.5085,0.0300005,3.94645,4.72053,3.31426
+"distilled student, ONNX fp32",ONNX Runtime,fp32,distillation + export,105866,105866,0.9083,414.957,,,0.0762,0.110435,7.3217,7.92088,34964.6,0.10765,1.63,9.39674,16.5807,14.1926
+"distilled student, ONNX int8 (ORT static, QDQ)",ONNX Runtime,int8,distillation + ORT quantization,105866,105866,0.8974,112.065,,,0.15395,0.190215,15.3667,17.5357,16659.4,0.1764,2.72,34.7945,8.20689,6.76227
+"distilled student, ONNX int8 (ORT static, QDQ, reduce_range)",ONNX Runtime,int8,distillation + ORT quantization,105866,105866,0.9077,112.065,,,0.14405,0.172885,13.6942,16.7684,18694,0.1249,1.69,34.7945,8.77091,7.58817

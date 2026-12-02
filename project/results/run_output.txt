@@ -1,0 +1,65 @@
+
+########## train.py ##########
+train 36,923  val 4,443  test 4,888
+DSCNN 21,196 parameters, 5.24 M MACs per clip
+resuming after epoch 14 (best val_acc 0.9406)
+epoch 15/20  train_loss 0.1281  train_acc 0.9622  val_loss 0.1799  val_acc 0.9444  168.7s
+epoch 16/20  train_loss 0.1260  train_acc 0.9631  val_loss 0.1803  val_acc 0.9458  161.6s
+epoch 17/20  train_loss 0.1224  train_acc 0.9631  val_loss 0.1816  val_acc 0.9435  158.9s
+epoch 18/20  train_loss 0.1209  train_acc 0.9650  val_loss 0.1818  val_acc 0.9469  135.3s
+epoch 19/20  train_loss 0.1181  train_acc 0.9650  val_loss 0.1798  val_acc 0.9471  136.5s
+epoch 20/20  train_loss 0.1165  train_acc 0.9661  val_loss 0.1836  val_acc 0.9449  140.6s
+{
+ "model": "DS-CNN fp32 baseline",
+ "dataset": "Speech Commands v0.02, 12 classes",
+ "split_sizes": {
+  "train": 36923,
+  "val": 4443,
+  "test": 4888
+ },
+ "test_accuracy": 0.9339,
+ "val_accuracy_best": 0.9471,
+ "best_epoch": 19,
+ "epochs": 20,
+ "per_class_recall": {
+  "yes": 0.969,
+  "no": 0.9679,
+  "up": 0.9553,
+  "down": 0.931,
+  "left": 0.9515,
+  "right": 0.9646,
+  "on": 0.9419,
+  "off": 0.9428,
+  "stop": 0.9805,
+  "go": 0.9154,
+  "silence": 0.8231,
+  "unknown": 0.8624
+ },
+ "min_keyword_recall": 0.9154,
+ "params": 21196,
+ "macs_per_clip": 5237248,
+ "file_size_bytes": 107932,
+ "latency_1thread_b1_ms": {
+  "log_mel_features": {
+   "p50_ms": 0.3564,
+   "p95_ms": 0.5456
+  },
+  "model": {
+   "p50_ms": 2.2429,
+   "p95_ms": 3.6875
+  },
+  "features_plus_model": {
+   "p50_ms": 2.5679,
+   "p95_ms": 4.0799
+  }
+ },
+ "train_seconds": 3025.5,
+ "targets": {
+  "test_accuracy_ge_0.90": true,
+  "every_keyword_recall_ge_0.80": true,
+  "latency_le_50ms": true,
+  "size_le_5MB": true
+ },
+ "seed": 42,
+ "torch": "2.3.1+cpu"
+}

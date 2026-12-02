@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "af14739ee7dc311471de98f5f9d2c9191b18aedfe957f4a6ff791c709868ff58",
+  "wav_files_read": 105829,
+  "expected_wav_files": 105829,
+  "clips_kept": 105829,
+  "issues": {
+    "shorter_than_1s_padded": 10435
+  },
+  "noise_files": {
+    "pink_noise.wav": 60.0,
+    "running_tap.wav": 61.2,
+    "exercise_bike.wav": 61.3,
+    "doing_the_dishes.wav": 95.2,
+    "dude_miaowing.wav": 61.8,
+    "white_noise.wav": 60.0
+  },
+  "lists_disjoint": true,
+  "list_entries_missing_from_archive": 0,
+  "speakers_per_split": {
+    "train": 2112,
+    "val": 256,
+    "test": 250
+  },
+  "speakers_shared_train_val": 0,
+  "speakers_shared_train_test": 0,
+  "speakers_shared_val_test": 0,
+  "duplicate_audio_groups": 1540,
+  "duplicate_audio_groups_across_splits": 0,
+  "words": 35,
+  "keywords_missing": [],
+  "wav_count_matches": true,
+  "train_features_sha256": "94f76bba6d3969ea2a7be618d3e4ff898f714047bbbe70543aa54626e3a3173b",
+  "train_has_nan_or_inf": false,
+  "val_features_sha256": "5b7498131654b83ed48a4695715bd963fb320c94b6aa09ab63bee006c68960a2",
+  "val_has_nan_or_inf": false,
+  "test_features_sha256": "68ed0b4c6bab6faf6c2052bc86e65749eee3d03e63562959dac20418b84a9af2",
+  "test_has_nan_or_inf": false,
+  "scan_seconds": 136.5
+}

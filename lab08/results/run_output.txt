@@ -1,0 +1,125 @@
+
+########## task1_manual_quant.py ##########
+      tensor  bits granularity       mse  sqnr_db  max_abs_err  share_zero  levels_used
+conv1.weight     8  per-tensor 1.409e-06    45.93     0.002043    0.003472          160
+conv1.weight     8 per-channel 6.747e-07    49.13     0.002009    0.003472          170
+conv1.weight     4  per-tensor 0.0004758    20.64      0.03712     0.06597           14
+conv1.weight     4 per-channel 0.0002191    24.01       0.0361     0.04167           15
+conv1.weight     2  per-tensor   0.02699    3.106       0.2602      0.6736            3
+conv1.weight     2 per-channel   0.01232    6.511       0.2382      0.4618            3
+conv2.weight     8  per-tensor 1.941e-06    35.79     0.002415     0.02431          158
+conv2.weight     8 per-channel 5.013e-07    41.67     0.002414      0.0115          250
+conv2.weight     4  per-tensor 0.0006469    10.56      0.04382      0.4304           13
+conv2.weight     4 per-channel 0.0001663    16.46      0.04369      0.2151           15
+conv2.weight     2  per-tensor  0.007163   0.1167       0.3066      0.9969            3
+conv2.weight     2 per-channel  0.005064    1.623       0.2944      0.9052            3
+conv3.weight     8  per-tensor 8.687e-07    37.65     0.001613     0.01972          197
+conv3.weight     8 per-channel 3.554e-07    41.54     0.001604     0.01218          253
+conv3.weight     4  per-tensor 0.0002858    12.48      0.02927      0.3438           13
+conv3.weight     4 per-channel  0.000117    16.36      0.02926      0.2106           15
+conv3.weight     2  per-tensor  0.004847   0.1873       0.2049      0.9923            3
+conv3.weight     2 per-channel  0.003771    1.278       0.2041      0.9135            3
+  fc1.weight     8  per-tensor  9.81e-07    32.86     0.001714     0.06904          208
+  fc1.weight     8 per-channel 3.197e-07    37.73     0.001714     0.01795          255
+  fc1.weight     4  per-tensor 0.0002315     9.13       0.0311      0.6821           15
+  fc1.weight     4 per-channel 0.0001029    12.65       0.0311      0.2962           15
+  fc1.weight     2  per-tensor  0.001866  0.06593       0.2177       0.999            3
+  fc1.weight     2 per-channel  0.001719   0.4212       0.2172      0.8922            3
+  fc2.weight     8  per-tensor 9.344e-07    39.73     0.001696     0.01181          152
+  fc2.weight     8 per-channel  5.25e-07    42.23     0.001688    0.007639          188
+  fc2.weight     4  per-tensor 0.0003138    14.47      0.03077      0.2799           12
+  fc2.weight     4 per-channel 0.0001794     16.9      0.02968      0.2062           14
+  fc2.weight     2  per-tensor   0.00701   0.9768        0.215      0.9632            3
+  fc2.weight     2 per-channel  0.005329    2.167       0.2105      0.9104            3
+
+fc1.weight: scale = max|W|/127 = 0.43540/127 = 3.428e-03
+        w  q = round(w/scale)  w_hat = q*scale
+-0.017490                  -5        -0.017142
+-0.009027                  -3        -0.010285
+ 0.036371                  11         0.037712
+ 0.054035                  16         0.054854
+-0.061149                 -18        -0.061711
+-0.077057                 -22        -0.075424
+
+all conv/linear weights quantized, activations fp32:
+ bits granularity  test_acc  drop_pp
+   32        fp32    0.9246        0
+    8  per-tensor    0.9238     0.08
+    8 per-channel     0.925    -0.04
+    4  per-tensor    0.9152     0.94
+    4 per-channel    0.9188     0.58
+    2  per-tensor    0.1012    82.34
+    2 per-channel    0.2075    71.71
+
+########## task2_dynamic.py ##########
+{'engine': 'fbgemm', 'machine': 'AMD64', 'cpu': 'Intel64 Family 6 Model 142 Stepping 12, GenuineIntel', 'torch': '2.3.1+cpu', 'threads': 4}
+BigCNN(
+  (conv1): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (conv2): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (conv3): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (fc1): DynamicQuantizedLinear(in_features=6272, out_features=144, dtype=torch.qint8, qscheme=torch.per_tensor_affine)
+  (fc2): DynamicQuantizedLinear(in_features=144, out_features=10, dtype=torch.qint8, qscheme=torch.per_tensor_affine)
+)
+fp32 baseline: test_acc 0.9246
+dynamic int8 (Linear layers): test_acc 0.9250
+                       model backend  test_acc  size_kb  size_zlib_kb  agreement_with_fp32  latency_b1_p50_ms  latency_b1_p95_ms  latency_b256_p50_ms  latency_b256_p95_ms  throughput_b256  logit_max_abs_diff  size_ratio  speedup_b1  speedup_b256
+               fp32 baseline       -    0.9246     3899          3624                    1              1.284              1.677                157.9                228.9             1621                   0           1           1             1
+dynamic int8 (Linear layers)  fbgemm     0.925     1250         959.1               0.9983              3.296              19.65                184.9                263.3             1384              0.3673       3.118      0.3895        0.8538
+
+########## task3_static.py ##########
+test-set pixel range (normalized): [-0.81, 2.02], activation codes (0, 127)
+[real-500] test_acc 0.9261  agreement 0.9923  input [-0.80, 2.03]  conv3 [0.00, 5.56]
+[real-50] test_acc 0.9253  agreement 0.9931  input [-0.80, 2.03]  conv3 [0.00, 5.47]
+[one-class-500 (trouser)] test_acc 0.9246  agreement 0.9934  input [-0.80, 2.03]  conv3 [0.00, 6.16]
+[noise-500] test_acc 0.9251  agreement 0.9947  input [-4.03, 4.10]  conv3 [0.00, 4.82]
+        model             calibration  test_acc  size_kb  size_zlib_kb  agreement_with_fp32  latency_b1_p50_ms  latency_b1_p95_ms  latency_b256_p50_ms  latency_b256_p95_ms  throughput_b256 backend   input_range  input_step conv3_out_range  conv3_out_step  drop_pp  speedup_b1  speedup_b256
+fp32 baseline                       -    0.9246     3899          3624                    1              1.088              1.491                106.8                123.8             2396     NaN           NaN         NaN             NaN             NaN        0           1             1
+  static int8                real-500    0.9261    990.6           876               0.9923              1.829              3.716                   45                47.01             5688  fbgemm [-0.80, 2.03]      0.0223    [0.00, 5.56]         0.04382    -0.15      0.5951         2.374
+  static int8                 real-50    0.9253    990.6           876               0.9931              1.603              1.988                 44.1                   47             5805  fbgemm [-0.80, 2.03]      0.0223    [0.00, 5.47]         0.04308    -0.07       0.679         2.422
+  static int8 one-class-500 (trouser)    0.9246    990.6           876               0.9934              1.372              1.797                 44.4                47.54             5765  fbgemm [-0.80, 2.03]      0.0223    [0.00, 6.16]         0.04848        0      0.7934         2.406
+  static int8               noise-500    0.9251    990.6           876               0.9947              1.677              20.22                44.99                 48.5             5691  fbgemm [-4.03, 4.10]     0.06402    [0.00, 4.82]         0.03795    -0.05      0.6491         2.375
+
+########## task4_onnx.py ##########
+onnx 1.16.1, onnxruntime 1.18.0, providers ['AzureExecutionProvider', 'CPUExecutionProvider']
+[baseline] ONNX max|diff| 1.14e-05 (within 1e-4: True), acc torch 0.9246 / ort 0.9246, b1 torch 1.456 ms / ort 0.248 ms
+[baseline] ONNX int8 (ORT static, QDQ): acc 0.9132, 988 KB, b1 0.196 ms
+[baseline] ONNX int8 (ORT static, QDQ, reduce_range): acc 0.9243, 988 KB, b1 0.268 ms
+[distilled student] ONNX max|diff| 1.14e-05 (within 1e-4: True), acc torch 0.9083 / ort 0.9083, b1 torch 0.631 ms / ort 0.076 ms
+[distilled student] ONNX int8 (ORT static, QDQ): acc 0.8974, 112 KB, b1 0.154 ms
+[distilled student] ONNX int8 (ORT static, QDQ, reduce_range): acc 0.9077, 112 KB, b1 0.144 ms
+            model                                    format  file_kb  max_abs_diff  mean_abs_diff  max_abs_diff_b1  max_abs_diff_b256 within_1e-4  argmax_agreement  torch_test_acc  ort_test_acc  torch_t4_b1_p50_ms  torch_t4_b1_p95_ms  torch_t4_b256_p50_ms  torch_t4_b256_p95_ms  torch_t1_b1_p50_ms  torch_t1_b1_p95_ms  torch_t1_b256_p50_ms  torch_t1_b256_p95_ms  ort_t4_b1_p50_ms  ort_t4_b1_p95_ms  ort_t4_b256_p50_ms  ort_t4_b256_p95_ms  ort_t1_b1_p50_ms  ort_t1_b1_p95_ms  ort_t1_b256_p50_ms  ort_t1_b256_p95_ms
+         baseline                                 ONNX fp32     3898     1.144e-05      9.985e-07        4.768e-06          1.144e-05        True                 1          0.9246        0.9246               1.456               2.287                 105.4                 120.6               2.051                2.84                 225.4                 286.5            0.2481             1.417               37.68               41.22            0.5608             0.704               73.82               96.31
+         baseline               ONNX int8 (ORT static, QDQ)      988         9.197         0.6424              NaN                NaN         NaN            0.9669          0.9246        0.9132                 NaN                 NaN                   NaN                   NaN                 NaN                 NaN                   NaN                   NaN             0.196            0.3448               25.29               33.52            0.4483              1.28               73.33               102.6
+         baseline ONNX int8 (ORT static, QDQ, reduce_range)      988          7.79        0.09473              NaN                NaN         NaN            0.9964          0.9246        0.9243                 NaN                 NaN                   NaN                   NaN                 NaN                 NaN                   NaN                   NaN            0.2676            0.3204               31.35               41.41            0.5085             0.627               60.14               74.12
+distilled student                                 ONNX fp32      415     1.144e-05      8.677e-07        1.907e-06          5.722e-06        True                 1          0.9083        0.9083              0.6315               0.972                 38.34                 40.05              0.7775               1.023                 83.32                 116.7            0.0762            0.1104               7.322               7.921            0.1077            0.1371               12.51               19.22
+distilled student               ONNX int8 (ORT static, QDQ)    112.1         7.069         0.4299              NaN                NaN         NaN            0.9731          0.9083        0.8974                 NaN                 NaN                   NaN                   NaN                 NaN                 NaN                   NaN                   NaN            0.1539            0.1902               15.37               17.54            0.1764            0.3086               23.38                27.1
+distilled student ONNX int8 (ORT static, QDQ, reduce_range)    112.1         7.069         0.1047              NaN                NaN         NaN            0.9946          0.9083        0.9077                 NaN                 NaN                   NaN                   NaN                 NaN                 NaN                   NaN                   NaN             0.144            0.1729               13.69               16.77            0.1249            0.1999               20.82               25.88
+
+########## task5_variants.py ##########
+baseline                                                     acc 0.9246     3899 KB  b1 1.263 ms  b256 103.9 ms
+pruned, global unstructured 95%                              acc 0.9231     3899 KB  b1 1.306 ms  b256 101.1 ms
+pruned, structured 50% filters (16-32-64)                    acc 0.9243     1864 KB  b1 0.665 ms  b256 45.2 ms
+distilled student                                            acc 0.9083      416 KB  b1 0.498 ms  b256 38.0 ms
+baseline + dynamic int8                                      acc 0.9250     1250 KB  b1 1.529 ms  b256 106.7 ms
+baseline + static int8                                       acc 0.9261      991 KB  b1 1.266 ms  b256 43.8 ms
+pruned, global unstructured 95% + static int8                acc 0.9226      991 KB  b1 1.488 ms  b256 37.9 ms
+pruned, structured 50% filters (16-32-64) + static int8      acc 0.9248      480 KB  b1 1.407 ms  b256 26.1 ms
+distilled + dynamic int8                                     acc 0.9074      122 KB  b1 0.945 ms  b256 39.6 ms
+distilled + static int8                                      acc 0.9088      114 KB  b1 0.967 ms  b256 22.0 ms
+                                                       model      runtime  test_acc  acc_drop_pp  size_kb  size_zlib_kb  latency_b1_p50_ms  latency_b256_p50_ms  speedup_b1  speedup_b256
+                                                    baseline      PyTorch    0.9246            0     3899          3624              1.263                103.9           1             1
+                             pruned, global unstructured 95%      PyTorch    0.9231         0.15     3899         455.1              1.306                101.1      0.9674         1.027
+                   pruned, structured 50% filters (16-32-64)      PyTorch    0.9243         0.03     1864          1736             0.6648                45.21         1.9         2.299
+                                           distilled student      PyTorch    0.9083         1.63    416.1         386.3             0.4983                38.02       2.536         2.733
+                                     baseline + dynamic int8      PyTorch     0.925        -0.04     1250         959.1              1.529                106.7      0.8262        0.9737
+                                      baseline + static int8      PyTorch    0.9261        -0.15    990.6           876              1.266                43.82      0.9977         2.372
+               pruned, global unstructured 95% + static int8      PyTorch    0.9226          0.2    990.6         107.4              1.488                37.91       0.849         2.741
+     pruned, structured 50% filters (16-32-64) + static int8      PyTorch    0.9248        -0.02    479.8         429.7              1.407                26.12      0.8979         3.979
+                                    distilled + dynamic int8      PyTorch    0.9074         1.72    121.7         92.31             0.9446                39.63       1.338         2.622
+                                     distilled + static int8      PyTorch    0.9088         1.58    113.6         97.14             0.9666                21.96       1.307         4.732
+                                         baseline, ONNX fp32 ONNX Runtime    0.9246     5.15e-07     3898           NaN             0.2481                37.68       5.093         2.758
+                       baseline, ONNX int8 (ORT static, QDQ) ONNX Runtime    0.9132         1.14      988           NaN             0.1961                25.29       6.445          4.11
+         baseline, ONNX int8 (ORT static, QDQ, reduce_range) ONNX Runtime    0.9243         0.03      988           NaN             0.2676                31.35       4.721         3.314
+                                distilled student, ONNX fp32 ONNX Runtime    0.9083         1.63      415           NaN             0.0762                7.322       16.58         14.19
+              distilled student, ONNX int8 (ORT static, QDQ) ONNX Runtime    0.8974         2.72    112.1           NaN              0.154                15.37       8.207         6.762
+distilled student, ONNX int8 (ORT static, QDQ, reduce_range) ONNX Runtime    0.9077         1.69    112.1           NaN             0.1441                13.69       8.771         7.588
