@@ -1,0 +1,2 @@
+model,params,macs,size_bytes,size_mb,test_loss,test_acc,latency_b1_p50_ms,latency_b1_p95_ms,latency_b256_p50_ms,throughput_b256,train_seconds,train_energy_j
+BigCNN baseline,997434,8355744,3992824,3.80785,0.24656,0.92460,1.36170,1.70281,143.77000,1780.62183,962.25474,7485.70516

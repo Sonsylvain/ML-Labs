@@ -1,0 +1,4 @@
+model,params,macs,size_kb,test_acc_mean,test_acc_std,test_acc_min,test_acc_max,agreement_with_teacher,latency_b1_p50_ms,latency_b1_p95_ms,latency_b256_p50_ms,train_seconds_mean,train_energy_j_mean
+teacher (BigCNN),997434,8355744,3899.24219,0.92460,0.00000,0.92460,0.92460,1.00000,2.06155,2.54193,156.45235,,
+"student, plain CE",105866,1117056,416.12500,0.91017,0.00306,0.90750,0.91350,0.93177,1.18910,1.60697,57.09675,287.53712,2251.85526
+"student, distilled",105866,1117056,416.12500,0.90807,0.00236,0.90560,0.91030,0.93873,1.18910,1.60697,57.09675,613.28543,4820.57155

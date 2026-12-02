@@ -1,0 +1,6 @@
+model,test_acc,data_samples_seen,data_extra,params_nonzero,size_dense_kb,size_best_kb,macs_dense,macs_nonzero,latency_b1_ms,throughput_b256,train_seconds_total,train_energy_j_total,inference_j_per_1000
+Baseline BigCNN (teacher),0.9246,550000,-,997434,3899.2422,3623.6562,8355744,8355744,1.7591,1679.5790,962.2547,7485.7052,4.5803
+Global unstructured 95% sparse,0.9231,715000,trained baseline,50231,3899.2422,301.5996,8355744,1416248,1.7812,1726.2190,1180.1323,9188.4794,4.6491
+"Structured, 50% filters removed (16-32-64)",0.9243,715000,trained baseline,476474,1864.2422,1735.5557,2372256,2372256,1.2242,3901.9721,1095.3487,8526.7083,2.0340
+"Student, plain CE",0.9102,550000,-,105866,416.1250,416.1250,1117056,1117056,1.1891,4483.6177,287.5371,2251.8553,1.7783
+"Student, distilled (T=4, a=0.5)",0.9081,550000,"trained teacher + 550,000 teacher passes",105866,416.1250,416.1250,1117056,1117056,1.1891,4483.6177,1575.5402,12306.2767,1.7801

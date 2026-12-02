@@ -1,0 +1,11 @@
+layer,params,share
+conv1.weight,288,0.00029
+conv1.bias,32,0.00003
+conv2.weight,18432,0.01848
+conv2.bias,64,0.00006
+conv3.weight,73728,0.07392
+conv3.bias,128,0.00013
+fc1.weight,903168,0.90549
+fc1.bias,144,0.00014
+fc2.weight,1440,0.00144
+fc2.bias,10,0.00001

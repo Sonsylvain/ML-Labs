@@ -1,0 +1,272 @@
+
+########## task1_baseline.py ##########
+BigCNN: 997,434 parameters, 8,355,744 MACs per image
+[baseline] epoch 1/10  train_loss 0.4508  val_loss 0.3388  val_acc 0.8772  70.6s
+[baseline] epoch 2/10  train_loss 0.2769  val_loss 0.2659  val_acc 0.9066  70.9s
+[baseline] epoch 3/10  train_loss 0.2317  val_loss 0.2366  val_acc 0.9146  78.0s
+[baseline] epoch 4/10  train_loss 0.1993  val_loss 0.2276  val_acc 0.9142  133.9s
+[baseline] epoch 5/10  train_loss 0.1742  val_loss 0.2141  val_acc 0.9182  119.1s
+[baseline] epoch 6/10  train_loss 0.1522  val_loss 0.2147  val_acc 0.9228  107.4s
+[baseline] epoch 7/10  train_loss 0.1330  val_loss 0.2017  val_acc 0.9254  100.9s
+[baseline] epoch 8/10  train_loss 0.1114  val_loss 0.2364  val_acc 0.9226  84.6s
+[baseline] epoch 9/10  train_loss 0.0953  val_loss 0.2300  val_acc 0.9210  83.5s
+[baseline] epoch 10/10  train_loss 0.0782  val_loss 0.2182  val_acc 0.9286  84.0s
+model                  BigCNN baseline
+params                          997434
+macs                           8355744
+size_bytes                     3992824
+size_mb                       3.807854
+test_loss                     0.246562
+test_acc                        0.9246
+latency_b1_p50_ms               1.3617
+latency_b1_p95_ms              1.70281
+latency_b256_p50_ms             143.77
+throughput_b256            1780.621826
+train_seconds               962.254744
+train_energy_j             7485.705156
+       layer  params    share
+conv1.weight     288 0.000289
+  conv1.bias      32 0.000032
+conv2.weight   18432 0.018479
+  conv2.bias      64 0.000064
+conv3.weight   73728 0.073918
+  conv3.bias     128 0.000128
+  fc1.weight  903168 0.905491
+    fc1.bias     144 0.000144
+  fc2.weight    1440 0.001444
+    fc2.bias      10 0.000010
+
+########## task2_pruning.py ##########
+baseline test_acc 0.9246
+[global s=0.0] epoch 1/3  train_loss 0.0466  val_loss 0.2433  val_acc 0.9320  80.2s
+[global s=0.0] epoch 2/3  train_loss 0.0312  val_loss 0.2594  val_acc 0.9300  80.2s
+[global s=0.0] epoch 3/3  train_loss 0.0244  val_loss 0.3268  val_acc 0.9258  79.8s
+[global s=0.25] epoch 1/3  train_loss 0.0450  val_loss 0.2470  val_acc 0.9310  83.8s
+[global s=0.25] epoch 2/3  train_loss 0.0300  val_loss 0.2546  val_acc 0.9304  81.4s
+[global s=0.25] epoch 3/3  train_loss 0.0226  val_loss 0.3055  val_acc 0.9262  81.4s
+[global s=0.5] epoch 1/3  train_loss 0.0430  val_loss 0.2443  val_acc 0.9322  82.7s
+[global s=0.5] epoch 2/3  train_loss 0.0285  val_loss 0.2621  val_acc 0.9316  86.1s
+[global s=0.5] epoch 3/3  train_loss 0.0209  val_loss 0.2919  val_acc 0.9314  94.9s
+[global s=0.75] epoch 1/3  train_loss 0.0467  val_loss 0.2196  val_acc 0.9330  85.3s
+[global s=0.75] epoch 2/3  train_loss 0.0304  val_loss 0.2335  val_acc 0.9308  85.5s
+[global s=0.75] epoch 3/3  train_loss 0.0223  val_loss 0.2663  val_acc 0.9322  86.7s
+[global s=0.9] epoch 1/3  train_loss 0.1068  val_loss 0.1939  val_acc 0.9314  84.9s
+[global s=0.9] epoch 2/3  train_loss 0.0654  val_loss 0.1973  val_acc 0.9314  87.2s
+
+########## resumed run 2 (stopped by memory guard) ##########
+
+########## task1_baseline.py ##########
+baseline already trained (results/baseline.csv, checkpoints/baseline.pt); delete them to retrain
+
+########## task2_pruning.py ##########
+baseline test_acc 0.9246
+[global s=0.0] epoch 1/3  train_loss 0.0466  val_loss 0.2433  val_acc 0.9320  67.5s
+[global s=0.0] epoch 2/3  train_loss 0.0312  val_loss 0.2594  val_acc 0.9300  79.0s
+[global s=0.0] epoch 3/3  train_loss 0.0244  val_loss 0.3268  val_acc 0.9258  79.4s
+[global s=0.25] epoch 1/3  train_loss 0.0450  val_loss 0.2470  val_acc 0.9310  103.8s
+[global s=0.25] epoch 2/3  train_loss 0.0300  val_loss 0.2546  val_acc 0.9304  101.6s
+[global s=0.25] epoch 3/3  train_loss 0.0226  val_loss 0.3055  val_acc 0.9262  114.7s
+[global s=0.5] epoch 1/3  train_loss 0.0430  val_loss 0.2443  val_acc 0.9322  95.2s
+[global s=0.5] epoch 2/3  train_loss 0.0285  val_loss 0.2621  val_acc 0.9316  77.1s
+[global s=0.5] epoch 3/3  train_loss 0.0209  val_loss 0.2919  val_acc 0.9314  77.9s
+[global s=0.75] epoch 1/3  train_loss 0.0467  val_loss 0.2196  val_acc 0.9330  98.5s
+[global s=0.75] epoch 2/3  train_loss 0.0304  val_loss 0.2335  val_acc 0.9308  101.9s
+[global s=0.75] epoch 3/3  train_loss 0.0223  val_loss 0.2663  val_acc 0.9322  106.2s
+[global s=0.9] epoch 1/3  train_loss 0.1068  val_loss 0.1939  val_acc 0.9314  73.2s
+[global s=0.9] epoch 2/3  train_loss 0.0654  val_loss 0.1973  val_acc 0.9314  81.3s
+[global s=0.9] epoch 3/3  train_loss 0.0525  val_loss 0.2087  val_acc 0.9336  74.5s
+[global s=0.95] epoch 1/3  train_loss 0.2742  val_loss 0.2203  val_acc 0.9194  70.6s
+[global s=0.95] epoch 2/3  train_loss 0.1390  val_loss 0.2078  val_acc 0.9260  71.0s
+[global s=0.95] epoch 3/3  train_loss 0.1163  val_loss 0.2011  val_acc 0.9296  69.6s
+[layerwise s=0.25] epoch 1/3  train_loss 0.0467  val_loss 0.2365  val_acc 0.9320  69.0s
+[layerwise s=0.25] epoch 2/3  train_loss 0.0300  val_loss 0.2604  val_acc 0.9308  69.3s
+
+########## resumed run 3 (stopped by memory guard) ##########
+
+########## task1_baseline.py ##########
+baseline already trained (results/baseline.csv, checkpoints/baseline.pt); delete them to retrain
+
+########## task2_pruning.py ##########
+baseline test_acc 0.9246
+[unstructured_global_0.0] already done, reusing unstructured_global_0.0.json
+[unstructured_global_0.25] already done, reusing unstructured_global_0.25.json
+[unstructured_global_0.5] already done, reusing unstructured_global_0.5.json
+[unstructured_global_0.75] already done, reusing unstructured_global_0.75.json
+[unstructured_global_0.9] already done, reusing unstructured_global_0.9.json
+[unstructured_global_0.95] already done, reusing unstructured_global_0.95.json
+[layerwise s=0.25] epoch 1/3  train_loss 0.0467  val_loss 0.2365  val_acc 0.9320  78.8s
+[layerwise s=0.25] epoch 2/3  train_loss 0.0300  val_loss 0.2604  val_acc 0.9308  85.2s
+[layerwise s=0.25] epoch 3/3  train_loss 0.0225  val_loss 0.2904  val_acc 0.9298  83.5s
+[layerwise s=0.5] epoch 1/3  train_loss 0.0660  val_loss 0.2215  val_acc 0.9294  78.5s
+[layerwise s=0.5] epoch 2/3  train_loss 0.0383  val_loss 0.2279  val_acc 0.9296  79.5s
+[layerwise s=0.5] epoch 3/3  train_loss 0.0283  val_loss 0.2616  val_acc 0.9314  79.1s
+[layerwise s=0.75] epoch 1/3  train_loss 0.2450  val_loss 0.2342  val_acc 0.9150  100.6s
+[layerwise s=0.75] epoch 2/3  train_loss 0.1274  val_loss 0.2123  val_acc 0.9252  89.7s
+[layerwise s=0.75] epoch 3/3  train_loss 0.0993  val_loss 0.2102  val_acc 0.9260  86.1s
+[layerwise s=0.9] epoch 1/3  train_loss 0.5711  val_loss 0.3894  val_acc 0.8592  80.9s
+[layerwise s=0.9] epoch 2/3  train_loss 0.3288  val_loss 0.3350  val_acc 0.8798  78.6s
+[layerwise s=0.9] epoch 3/3  train_loss 0.2855  val_loss 0.3041  val_acc 0.8932  76.7s
+[layerwise s=0.95] epoch 1/3  train_loss 1.0040  val_loss 0.5503  val_acc 0.7958  85.3s
+[layerwise s=0.95] epoch 2/3  train_loss 0.4849  val_loss 0.4731  val_acc 0.8370  78.6s
+[layerwise s=0.95] epoch 3/3  train_loss 0.4290  val_loss 0.4246  val_acc 0.8490  77.5s
+[structured f=0.1] epoch 1/3  train_loss 0.0495  val_loss 0.2341  val_acc 0.9330  75.8s
+[structured f=0.1] epoch 2/3  train_loss 0.0334  val_loss 0.2537  val_acc 0.9304  76.7s
+[structured f=0.1] epoch 3/3  train_loss 0.0260  val_loss 0.2955  val_acc 0.9292  77.6s
+[structured f=0.25] epoch 1/3  train_loss 0.0684  val_loss 0.2121  val_acc 0.9332  64.0s
+[structured f=0.25] epoch 2/3  train_loss 0.0442  val_loss 0.2282  val_acc 0.9314  66.4s
+[structured f=0.25] epoch 3/3  train_loss 0.0346  val_loss 0.2668  val_acc 0.9292  68.0s
+[structured f=0.5] epoch 1/3  train_loss 0.1293  val_loss 0.2013  val_acc 0.9294  43.4s
+[structured f=0.5] epoch 2/3  train_loss 0.0849  val_loss 0.2008  val_acc 0.9296  43.2s
+[structured f=0.5] epoch 3/3  train_loss 0.0677  val_loss 0.2104  val_acc 0.9302  42.7s
+    method  target  weight_sparsity  nonzero_params  nonzero_macs  oneshot_test_acc  finetuned_test_acc
+    global  0.0000           0.0000          997434       8355744            0.9246              0.9247
+    global  0.2500           0.2500          748170       7573515            0.9249              0.9264
+    global  0.5000           0.5000          498906       6520518            0.9237              0.9283
+    global  0.7500           0.7500          249642       4239303            0.9182              0.9307
+    global  0.9000           0.9000          100084       2271937            0.8757              0.9272
+    global  0.9500           0.9500           50231       1416248            0.6382              0.9231
+ layerwise  0.0000           0.0000          997434       8355744            0.9246              0.9247
+ layerwise  0.2500           0.2500          748170       6266808            0.9190              0.9288
+ layerwise  0.5000           0.5000          498906       4177872            0.8614              0.9290
+ layerwise  0.7500           0.7500          249642       2088936            0.4280              0.9219
+ layerwise  0.9000           0.9000          100084        835702            0.2702              0.8922
+ layerwise  0.9500           0.9500           50230        417532            0.1184              0.8444
+structured  0.0000           0.0000          997434       8355744            0.9246              0.9247
+structured  0.1000           0.1090          888665       6926022            0.9220              0.9279
+structured  0.2500           0.2669          731194       4912416            0.8850              0.9240
+structured  0.5000           0.5223          476474       2372256            0.8002              0.9243
+
+########## task3_latency_size.py ##########
+global    s=0.0   dense b1 1.957 ms  csr b1 6.872 ms  dense b256 155.7 ms  csr b256 722.1 ms  dense 3899 KB  csr 5852 KB  (|diff| 1.8e-05)
+global    s=0.25  dense b1 2.106 ms  csr b1 5.390 ms  dense b256 156.5 ms  csr b256 684.2 ms  dense 3899 KB  csr 4391 KB  (|diff| 1.3e-05)
+global    s=0.5   dense b1 1.951 ms  csr b1 4.970 ms  dense b256 158.5 ms  csr b256 660.7 ms  dense 3899 KB  csr 2931 KB  (|diff| 1.3e-05)
+global    s=0.75  dense b1 2.009 ms  csr b1 4.040 ms  dense b256 157.8 ms  csr b256 589.8 ms  dense 3899 KB  csr 1470 KB  (|diff| 1.7e-05)
+global    s=0.9   dense b1 1.934 ms  csr b1 3.472 ms  dense b256 160.3 ms  csr b256 466.9 ms  dense 3899 KB  csr 594 KB  (|diff| 7.6e-06)
+global    s=0.95  dense b1 1.913 ms  csr b1 3.222 ms  dense b256 158.9 ms  csr b256 407.4 ms  dense 3899 KB  csr 302 KB  (|diff| 4.8e-06)
+layerwise s=0.0   dense b1 2.104 ms  csr b1 6.466 ms  dense b256 157.8 ms  csr b256 741.7 ms  dense 3899 KB  csr 5852 KB  (|diff| 1.8e-05)
+layerwise s=0.25  dense b1 2.046 ms  csr b1 5.585 ms  dense b256 158.5 ms  csr b256 675.3 ms  dense 3899 KB  csr 4391 KB  (|diff| 1.2e-05)
+layerwise s=0.5   dense b1 2.112 ms  csr b1 4.620 ms  dense b256 159.0 ms  csr b256 602.2 ms  dense 3899 KB  csr 2931 KB  (|diff| 1.1e-05)
+layerwise s=0.75  dense b1 1.967 ms  csr b1 3.907 ms  dense b256 158.5 ms  csr b256 458.4 ms  dense 3899 KB  csr 1470 KB  (|diff| 1.1e-05)
+layerwise s=0.9   dense b1 1.914 ms  csr b1 3.329 ms  dense b256 155.2 ms  csr b256 362.5 ms  dense 3899 KB  csr 594 KB  (|diff| 9.5e-06)
+layerwise s=0.95  dense b1 1.873 ms  csr b1 3.088 ms  dense b256 150.9 ms  csr b256 326.5 ms  dense 3899 KB  csr 302 KB  (|diff| 1.1e-05)
+structured f=0.0   dense b1 1.807 ms  b256 129.0 ms  size 3899 KB
+structured f=0.1   dense b1 1.704 ms  b256 120.2 ms  size 3475 KB
+structured f=0.25  dense b1 1.304 ms  b256 91.7 ms  size 2859 KB
+structured f=0.5   dense b1 1.055 ms  b256 56.8 ms  size 1864 KB
+
+########## task4_distillation.py ##########
+teacher test_acc 0.9246, 997,434 params; student 105,866 params
+[plain seed 42] epoch 1/10  train_loss 0.5375  val_loss 0.4683  val_acc 0.8256  25.7s
+[plain seed 42] epoch 2/10  train_loss 0.3503  val_loss 0.3341  val_acc 0.8790  25.4s
+[plain seed 42] epoch 3/10  train_loss 0.3037  val_loss 0.3002  val_acc 0.8906  26.1s
+[plain seed 42] epoch 4/10  train_loss 0.2722  val_loss 0.2821  val_acc 0.8936  27.0s
+[plain seed 42] epoch 5/10  train_loss 0.2505  val_loss 0.2660  val_acc 0.9032  25.1s
+[plain seed 42] epoch 6/10  train_loss 0.2324  val_loss 0.2775  val_acc 0.8996  25.9s
+[plain seed 42] epoch 7/10  train_loss 0.2201  val_loss 0.2463  val_acc 0.9096  26.1s
+[plain seed 42] epoch 8/10  train_loss 0.2036  val_loss 0.2405  val_acc 0.9094  25.9s
+[plain seed 42] epoch 9/10  train_loss 0.1926  val_loss 0.2523  val_acc 0.9096  26.3s
+[plain seed 42] epoch 10/10  train_loss 0.1791  val_loss 0.2229  val_acc 0.9166  28.9s
+[plain seed 42] test_acc 0.9135
+[distilled seed 42] epoch 1/10  train_loss 2.4595  val_loss 0.5278  val_acc 0.8522  54.2s
+[distilled seed 42] epoch 2/10  train_loss 1.1264  val_loss 0.4399  val_acc 0.8700  61.1s
+[distilled seed 42] epoch 3/10  train_loss 0.8644  val_loss 0.3755  val_acc 0.8876  69.8s
+[distilled seed 42] epoch 4/10  train_loss 0.7208  val_loss 0.3469  val_acc 0.8956  63.8s
+[distilled seed 42] epoch 5/10  train_loss 0.6344  val_loss 0.3344  val_acc 0.8902  65.1s
+[distilled seed 42] epoch 6/10  train_loss 0.5653  val_loss 0.3193  val_acc 0.9004  66.5s
+[distilled seed 42] epoch 7/10  train_loss 0.5220  val_loss 0.3185  val_acc 0.9038  70.8s
+[distilled seed 42] epoch 8/10  train_loss 0.4766  val_loss 0.3020  val_acc 0.9058  2689.6s
+[distilled seed 42] epoch 9/10  train_loss 0.4440  val_loss 0.2700  val_acc 0.9156  52.9s
+[distilled seed 42] epoch 10/10  train_loss 0.4133  val_loss 0.2726  val_acc 0.9096  47.3s
+
+########## resumed run 4 (stopped by memory guard) ##########
+
+########## task1_baseline.py ##########
+baseline already trained (results/baseline.csv, checkpoints/baseline.pt); delete them to retrain
+
+########## task2_pruning.py ##########
+baseline test_acc 0.9246
+[unstructured_global_0.0] already done, reusing unstructured_global_0.0.json
+[unstructured_global_0.25] already done, reusing unstructured_global_0.25.json
+[unstructured_global_0.5] already done, reusing unstructured_global_0.5.json
+[unstructured_global_0.75] already done, reusing unstructured_global_0.75.json
+[unstructured_global_0.9] already done, reusing unstructured_global_0.9.json
+[unstructured_global_0.95] already done, reusing unstructured_global_0.95.json
+[unstructured_layerwise_0.25] already done, reusing unstructured_layerwise_0.25.json
+[unstructured_layerwise_0.5] already done, reusing unstructured_layerwise_0.5.json
+[unstructured_layerwise_0.75] already done, reusing unstructured_layerwise_0.75.json
+[unstructured_layerwise_0.9] already done, reusing unstructured_layerwise_0.9.json
+[unstructured_layerwise_0.95] already done, reusing unstructured_layerwise_0.95.json
+[structured_0.1] already done, reusing structured_0.1.json
+[structured_0.25] already done, reusing structured_0.25.json
+[structured_0.5] already done, reusing structured_0.5.json
+    method  target  weight_sparsity  nonzero_params  nonzero_macs  oneshot_test_acc  finetuned_test_acc
+    global  0.0000           0.0000          997434       8355744            0.9246              0.9247
+    global  0.2500           0.2500          748170       7573515            0.9249              0.9264
+    global  0.5000           0.5000          498906       6520518            0.9237              0.9283
+    global  0.7500           0.7500          249642       4239303            0.9182              0.9307
+    global  0.9000           0.9000          100084       2271937            0.8757              0.9272
+    global  0.9500           0.9500           50231       1416248            0.6382              0.9231
+ layerwise  0.0000           0.0000          997434       8355744            0.9246              0.9247
+ layerwise  0.2500           0.2500          748170       6266808            0.9190              0.9288
+ layerwise  0.5000           0.5000          498906       4177872            0.8614              0.9290
+ layerwise  0.7500           0.7500          249642       2088936            0.4280              0.9219
+ layerwise  0.9000           0.9000          100084        835702            0.2702              0.8922
+ layerwise  0.9500           0.9500           50230        417532            0.1184              0.8444
+structured  0.0000           0.0000          997434       8355744            0.9246              0.9247
+structured  0.1000           0.1090          888665       6926022            0.9220              0.9279
+structured  0.2500           0.2669          731194       4912416            0.8850              0.9240
+structured  0.5000           0.5223          476474       2372256            0.8002              0.9243
+
+########## task3_latency_size.py ##########
+global    s=0.0   dense b1 3.814 ms  csr b1 6.261 ms  dense b256 133.1 ms  csr b256 1216.8 ms  dense 3899 KB  csr 5852 KB  (|diff| 1.8e-05)
+global    s=0.25  dense b1 3.054 ms  csr b1 6.042 ms  dense b256 140.2 ms  csr b256 1196.1 ms  dense 3899 KB  csr 4391 KB  (|diff| 1.3e-05)
+global    s=0.5   dense b1 1.647 ms  csr b1 3.900 ms  dense b256 118.8 ms  csr b256 861.6 ms  dense 3899 KB  csr 2931 KB  (|diff| 1.3e-05)
+global    s=0.75  dense b1 1.413 ms  csr b1 2.675 ms  dense b256 112.9 ms  csr b256 557.0 ms  dense 3899 KB  csr 1470 KB  (|diff| 1.7e-05)
+global    s=0.9   dense b1 1.412 ms  csr b1 2.312 ms  dense b256 108.8 ms  csr b256 428.8 ms  dense 3899 KB  csr 594 KB  (|diff| 7.6e-06)
+global    s=0.95  dense b1 1.569 ms  csr b1 2.199 ms  dense b256 111.2 ms  csr b256 350.5 ms  dense 3899 KB  csr 302 KB  (|diff| 4.8e-06)
+layerwise s=0.0   dense b1 0.920 ms  csr b1 4.598 ms  dense b256 108.7 ms  csr b256 565.6 ms  dense 3899 KB  csr 5852 KB  (|diff| 1.8e-05)
+layerwise s=0.25  dense b1 1.553 ms  csr b1 7.559 ms  dense b256 126.2 ms  csr b256 682.3 ms  dense 3899 KB  csr 4391 KB  (|diff| 1.2e-05)
+layerwise s=0.5   dense b1 1.750 ms  csr b1 3.442 ms  dense b256 116.7 ms  csr b256 596.7 ms  dense 3899 KB  csr 2931 KB  (|diff| 1.1e-05)
+layerwise s=0.75  dense b1 1.514 ms  csr b1 2.829 ms  dense b256 119.0 ms  csr b256 440.9 ms  dense 3899 KB  csr 1470 KB  (|diff| 1.1e-05)
+layerwise s=0.9   dense b1 1.506 ms  csr b1 2.192 ms  dense b256 110.9 ms  csr b256 298.6 ms  dense 3899 KB  csr 594 KB  (|diff| 9.5e-06)
+layerwise s=0.95  dense b1 1.498 ms  csr b1 2.020 ms  dense b256 107.5 ms  csr b256 259.1 ms  dense 3899 KB  csr 302 KB  (|diff| 1.1e-05)
+structured f=0.0   dense b1 1.498 ms  b256 111.9 ms  size 3899 KB
+structured f=0.1   dense b1 1.298 ms  b256 109.9 ms  size 3475 KB
+structured f=0.25  dense b1 1.079 ms  b256 80.7 ms  size 2859 KB
+structured f=0.5   dense b1 1.585 ms  b256 51.2 ms  size 1864 KB
+
+########## task4_distillation.py ##########
+teacher test_acc 0.9246, 997,434 params; student 105,866 params
+[student_plain_42] already done, reusing student_plain_42.json
+[distilled seed 42] epoch 1/10  train_loss 2.4595  val_loss 0.5278  val_acc 0.8522  46.2s
+[distilled seed 42] epoch 2/10  train_loss 1.1264  val_loss 0.4399  val_acc 0.8700  49.0s
+[distilled seed 42] epoch 3/10  train_loss 0.8644  val_loss 0.3755  val_acc 0.8876  51.9s
+[distilled seed 42] epoch 4/10  train_loss 0.7208  val_loss 0.3469  val_acc 0.8956  50.1s
+[distilled seed 42] epoch 5/10  train_loss 0.6344  val_loss 0.3344  val_acc 0.8902  54.5s
+[distilled seed 42] epoch 6/10  train_loss 0.5653  val_loss 0.3193  val_acc 0.9004  49.8s
+[distilled seed 42] epoch 7/10  train_loss 0.5220  val_loss 0.3185  val_acc 0.9038  51.6s
+[distilled seed 42] epoch 8/10  train_loss 0.4766  val_loss 0.3020  val_acc 0.9058  51.4s
+[distilled seed 42] epoch 9/10  train_loss 0.4440  val_loss 0.2700  val_acc 0.9156  47.9s
+[distilled seed 42] epoch 10/10  train_loss 0.4133  val_loss 0.2726  val_acc 0.9096  47.3s
+[distilled seed 42] test_acc 0.9083
+[plain seed 43] epoch 1/10  train_loss 0.5427  val_loss 0.3940  val_acc 0.8612  25.1s
+[plain seed 43] epoch 2/10  train_loss 0.3486  val_loss 0.3301  val_acc 0.8792  24.1s
+[plain seed 43] epoch 3/10  train_loss 0.2988  val_loss 0.3083  val_acc 0.8874  24.7s
+[plain seed 43] epoch 4/10  train_loss 0.2723  val_loss 0.2845  val_acc 0.8956  25.4s
+[plain seed 43] epoch 5/10  train_loss 0.2484  val_loss 0.2659  val_acc 0.9040  25.9s
+[plain seed 43] epoch 6/10  train_loss 0.2294  val_loss 0.2600  val_acc 0.9066  24.5s
+[plain seed 43] epoch 7/10  train_loss 0.2144  val_loss 0.2560  val_acc 0.9102  22.5s
+[plain seed 43] epoch 8/10  train_loss 0.2018  val_loss 0.2477  val_acc 0.9116  26.2s
+[plain seed 43] epoch 9/10  train_loss 0.1898  val_loss 0.2343  val_acc 0.9136  26.0s
+[plain seed 43] epoch 10/10  train_loss 0.1761  val_loss 0.2488  val_acc 0.9126  23.1s
+[plain seed 43] test_acc 0.9095
+[distilled seed 43] epoch 1/10  train_loss 2.5189  val_loss 0.4952  val_acc 0.8518  49.8s
+[distilled seed 43] epoch 2/10  train_loss 1.1500  val_loss 0.4262  val_acc 0.8746  52.3s
+[distilled seed 43] epoch 3/10  train_loss 0.8806  val_loss 0.3781  val_acc 0.8864  52.8s
+[distilled seed 43] epoch 4/10  train_loss 0.7456  val_loss 0.3598  val_acc 0.8914  58.7s
+[distilled seed 43] epoch 5/10  train_loss 0.6505  val_loss 0.3384  val_acc 0.8982  49.6s
+[distilled seed 43] epoch 6/10  train_loss 0.5757  val_loss 0.3016  val_acc 0.9054  51.0s
+[distilled seed 43] epoch 7/10  train_loss 0.5236  val_loss 0.2890  val_acc 0.9068  52.6s
+[distilled seed 43] epoch 8/10  train_loss 0.4801  val_loss 0.2899  val_acc 0.9104  52.3s
+[distilled seed 43] epoch 9/10  train_loss 0.4468  val_loss 0.2699  val_acc 0.9124  53.7s
+[distilled seed 43] epoch 10/10  train_loss 0.4166  val_loss 0.2569  val_acc 0.9154  56.3s

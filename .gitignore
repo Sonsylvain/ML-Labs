@@ -23,3 +23,6 @@ lab06/checkpoints/
 
 # Lab 7 checkpoints (baseline, pruned and student weights)
 lab07/checkpoints/
+
+# Lab 8 exported ONNX models
+lab08/checkpoints/
